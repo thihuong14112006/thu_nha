@@ -14,7 +14,7 @@
 radius = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_melee"]
-radius = 66.0
+radius = 80.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
 radius = 16.0

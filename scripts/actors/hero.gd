@@ -25,7 +25,7 @@ enum State { IDLE, MOVE, ATTACK, HURT, DOWN }
 ## Damage of the basic melee swing.
 @export var melee_damage := 10
 ## Reach of the melee arc, measured from the hero centre.
-@export var melee_reach := 78.0
+@export var melee_reach := 92.0
 ## How far in front of the hero the MeleeArea sits (it follows `facing`).
 @export var melee_offset := 26.0
 ## Ranged basic attack (SPACE / right mouse): the bolt thrown on a short cooldown.
@@ -38,8 +38,12 @@ const ATTACK_HIT_AT := 0.14
 const HURT_DURATION := 0.22
 const DEATH_DELAY := 1.0
 const MELEE_ELEMENT := 0
-## cos(angle) threshold of the melee cone: -0.5 ≈ a 120°-wide arc in front.
-const MELEE_DIR_DOT := -0.5
+## cos(angle) threshold of the melee cone: -0.6 ≈ a ~127°-wide arc in front.
+const MELEE_DIR_DOT := -0.6
+## Aim assist for the thrown ice bolt and the aimed skills: snap onto the nearest
+## monster within this range and this many degrees of where the hero is facing.
+const AIM_MAX_RANGE := 340.0
+const AIM_MAX_ANGLE_DEG := 35.0
 const VFX_HIT_PATH := "res://scenes/fx/vfx_hit.tscn"
 const PROJECTILE_SCENE := "res://scenes/skills/projectile.tscn"
 
@@ -153,17 +157,39 @@ func _throw_ice_bolt() -> void:
 	var root := get_parent()
 	if root == null:
 		return
+	var aim := _aim_dir()
 	var bolt := scene.instantiate() as Node2D
 	if bolt == null:
 		return
 	root.add_child(bolt)
-	bolt.global_position = global_position + facing * 24.0
+	bolt.global_position = global_position + aim * 24.0
 	if bolt.has_method("setup"):
-		bolt.call("setup", ice_bolt, facing)
+		bolt.call("setup", ice_bolt, aim)
 	_ice_cd = maxf(ice_bolt_cooldown, 0.05)
 	_play(&"attack", true)
 	Audio.play(ice_bolt.sfx if ice_bolt.sfx != &"" else &"hit")
 	Events.camera_shake.emit(1.0, 0.08)
+
+
+## Where an aimed attack should actually go. When a living monster sits within
+## AIM_MAX_RANGE and AIM_MAX_ANGLE_DEG of where the hero faces, aim straight at it
+## so a bolt that "looks on target" reliably connects; otherwise keep facing.
+func _aim_dir() -> Vector2:
+	var cos_limit := cos(deg_to_rad(AIM_MAX_ANGLE_DEG))
+	var best: Vector2 = facing
+	var best_dist := INF
+	for node in get_tree().get_nodes_in_group("enemy"):
+		if node.get("is_dead") == true or not (node is Node2D):
+			continue
+		var offset: Vector2 = (node as Node2D).global_position - global_position
+		var dist := offset.length()
+		if dist <= 1.0 or dist > AIM_MAX_RANGE or dist >= best_dist:
+			continue
+		if offset.normalized().dot(facing) < cos_limit:
+			continue
+		best_dist = dist
+		best = offset.normalized()
+	return best
 
 
 func _bolt_scene() -> PackedScene:
@@ -175,7 +201,7 @@ func _bolt_scene() -> PackedScene:
 func _cast_skill(slot: int) -> void:
 	if caster == null:
 		return
-	caster.cast(slot, global_position, facing)
+	caster.cast(slot, global_position, _aim_dir())
 
 
 func _melee_swing() -> void:
@@ -206,7 +232,9 @@ func _melee_targets() -> Array[Node]:
 		var dist := offset.length()
 		if dist <= 0.01 or dist > melee_reach:
 			continue
-		if offset.normalized().dot(facing) < MELEE_DIR_DOT:
+		# A monster standing right next to the hero is hit whichever way it is, so
+		# a swing never whiffs on something the player is clearly in contact with.
+		if dist > melee_reach * 0.5 and offset.normalized().dot(facing) < MELEE_DIR_DOT:
 			continue
 		out.append(node)
 	return out

@@ -8,7 +8,7 @@ extends Node2D
 ## (unlike the ice skill) does not stay behind.
 
 const VFX_HIT := "res://scenes/fx/vfx_hit.tscn"
-const HALF_WIDTH := 26.0 ## damaging half-width of the fissure, px
+const HALF_WIDTH := 38.0 ## damaging half-width of the fissure, px (generous on purpose)
 const TELEGRAPH := 0.12
 const LINGER := 0.7
 const DEFAULT_RANGE := 200.0
@@ -43,8 +43,8 @@ func _build() -> void:
 	_points = FxUtil.jagged_line(Vector2.ZERO, dir * _reach, segs, 5.0, rng)
 
 	# A dark fissure with a thin bright seam down its middle.
-	add_child(FxUtil.line(_points, 12.0, Color(base.darkened(0.78), 0.95)))
-	add_child(FxUtil.line(_points, 3.0, Color(base.lightened(0.45), 0.95)))
+	add_child(FxUtil.line(_points, 17.0, Color(base.darkened(0.78), 0.95)))
+	add_child(FxUtil.line(_points, 4.0, Color(base.lightened(0.45), 0.95)))
 	_chips(base, rng)
 
 	modulate.a = 0.0

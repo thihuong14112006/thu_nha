@@ -39,6 +39,11 @@ Vietnamese too.
 
 Skill buttons in the HUD show the real icon and name, with a radial cooldown sweep.
 
+**Hit forgiveness:** attacks are deliberately generous. The melee swing is a wide ~127° arc with a
+92 px reach, and it always connects with monsters touching the hero. The thrown ice bolt (and the
+aimed skills) get light **aim assist**: if a living monster is within 340 px and 35° of the hero's
+facing, the shot snaps onto it, so a throw that looks on target connects.
+
 ## Monsters
 
 | Name | HP | Speed | Damage | Notes |
