@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/flood.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"flood"
+display_name = "Lũ Quét"
+element = 4
+kind = 5
+icon = ExtResource("2_icon")
+cooldown = 6.0
+damage = 16
+mana_cost = 0
+radius = 165.0
+speed = 0.0
+duration = 2.0
+status_strength = 0.45
+status = &"slow"
+knockback = 140.0
+chain_count = 1
+sfx = &"frost_nova"
+color = Color(0.3, 0.6, 1, 1)

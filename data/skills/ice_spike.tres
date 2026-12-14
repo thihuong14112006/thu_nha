@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ice_spike.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"ice_spike"
+display_name = "Băng Đâm"
+element = 1
+kind = 7
+icon = ExtResource("2_icon")
+cooldown = 6.0
+damage = 22
+mana_cost = 0
+radius = 90.0
+speed = 0.0
+duration = 1.0
+status_strength = 1.0
+status = &"freeze"
+knockback = 60.0
+chain_count = 1
+sfx = &"frost_nova"
+color = Color(0.5, 0.82, 1, 1)

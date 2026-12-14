@@ -1,0 +1,57 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/hero.gd" id="1_hero"]
+[ext_resource type="Script" path="res://scripts/actors/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/skills/skill_caster.gd" id="3_caster"]
+[ext_resource type="Resource" path="res://data/skills/earth_crack.tres" id="4_earth_crack"]
+[ext_resource type="Resource" path="res://data/skills/flood.tres" id="5_flood"]
+[ext_resource type="Resource" path="res://data/skills/meteor.tres" id="6_meteor"]
+[ext_resource type="Resource" path="res://data/skills/ice_spike.tres" id="7_ice_spike"]
+[ext_resource type="SpriteFrames" path="res://assets/frames/hero.tres" id="8_frames"]
+[ext_resource type="Resource" path="res://data/skills/ice_bolt.tres" id="9_icebolt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_melee"]
+radius = 66.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 16.0
+
+[node name="Hero" type="CharacterBody2D"]
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_hero")
+frames = ExtResource("8_frames")
+ice_bolt = ExtResource("9_icebolt")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_hp = 120
+
+[node name="Caster" type="Node" parent="."]
+script = ExtResource("3_caster")
+skills = Array[SkillData]([ExtResource("4_earth_crack"), ExtResource("5_flood"), ExtResource("6_meteor"), ExtResource("7_ice_spike")])
+
+[node name="MeleeArea" type="Area2D" parent="."]
+position = Vector2(26, 0)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="Collision" type="CollisionShape2D" parent="MeleeArea"]
+shape = SubResource("CircleShape2D_melee")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 32
+
+[node name="Collision" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_hurt")

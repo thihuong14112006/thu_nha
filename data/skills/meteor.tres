@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/meteor.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"meteor"
+display_name = "Thiên Thạch"
+element = 0
+kind = 6
+icon = ExtResource("2_icon")
+cooldown = 7.0
+damage = 30
+mana_cost = 0
+radius = 95.0
+speed = 0.0
+duration = 3.0
+status_strength = 5.0
+status = &"burn"
+knockback = 120.0
+chain_count = 1
+sfx = &"fireball"
+color = Color(1, 0.52, 0.15, 1)

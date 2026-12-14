@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1_enemy_data"]
+[ext_resource type="SpriteFrames" path="res://assets/frames/grunt.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_enemy_data")
+frames = ExtResource("2_frames")
+id = &"grunt"
+display_name = "Grunt"
+max_hp = 30
+speed = 50.0
+damage = 5
+attack_range = 26.0
+attack_cooldown = 1.0
+aggro_range = 100.0
+scale = 1.0
+tint = Color(1, 1, 1, 1)
+knockback_resist = 0.0

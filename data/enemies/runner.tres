@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1_enemy_data"]
+[ext_resource type="SpriteFrames" path="res://assets/frames/runner.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_enemy_data")
+frames = ExtResource("2_frames")
+id = &"runner"
+display_name = "Runner"
+max_hp = 15
+speed = 95.0
+damage = 3
+attack_range = 22.0
+attack_cooldown = 0.7
+aggro_range = 130.0
+scale = 0.85
+tint = Color(1.4, 1.45, 1.5, 1)
+knockback_resist = 0.0

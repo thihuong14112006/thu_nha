@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1_enemy_data"]
+[ext_resource type="SpriteFrames" path="res://assets/frames/brute.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_enemy_data")
+frames = ExtResource("2_frames")
+id = &"brute"
+display_name = "Brute"
+max_hp = 120
+speed = 32.0
+damage = 15
+attack_range = 34.0
+attack_cooldown = 1.6
+aggro_range = 80.0
+scale = 1.4
+tint = Color(0.6, 0.52, 0.72, 1)
+knockback_resist = 0.7

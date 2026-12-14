@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/fx/vfx_ice.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"ice_bolt"
+display_name = "Băng Cầu"
+element = 1
+kind = 0
+cooldown = 0.7
+damage = 12
+mana_cost = 0
+radius = 50.0
+speed = 430.0
+duration = 1.6
+status_strength = 0.35
+knockback = 90.0
+chain_count = 1
+vfx = ExtResource("2")
+sfx = &"ice_bolt"
+color = Color(0.35, 0.75, 1, 1)

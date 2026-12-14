@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/skill_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/earth_crack.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"earth_crack"
+display_name = "Nứt Đất"
+element = 3
+kind = 4
+icon = ExtResource("2_icon")
+cooldown = 4.5
+damage = 20
+mana_cost = 0
+radius = 210.0
+speed = 0.0
+duration = 0.45
+status_strength = 0.45
+status = &"stun"
+knockback = 200.0
+chain_count = 1
+sfx = &"earth_spike"
+color = Color(0.72, 0.5, 0.28, 1)
